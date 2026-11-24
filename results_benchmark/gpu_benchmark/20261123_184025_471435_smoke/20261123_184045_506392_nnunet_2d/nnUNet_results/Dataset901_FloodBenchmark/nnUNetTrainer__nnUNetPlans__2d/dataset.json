@@ -1,0 +1,22 @@
+{
+    "channel_names": {
+        "0": "precip_total_mm",
+        "1": "precip_max_mmh",
+        "2": "lulc_idx",
+        "3": "imperv",
+        "4": "decl_pct",
+        "5": "susc_via",
+        "6": "hand_m",
+        "7": "log_area_contrib",
+        "8": "cota_m",
+        "9": "noNorm"
+    },
+    "labels": {
+        "background": 0,
+        "flood": 1,
+        "ignore": 2
+    },
+    "numTraining": 4,
+    "file_ending": ".nii.gz",
+    "overwrite_image_reader_writer": "SimpleITKIO"
+}

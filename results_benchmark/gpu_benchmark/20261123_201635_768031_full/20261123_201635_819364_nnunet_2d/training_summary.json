@@ -1,0 +1,1 @@
+{"best_epoch": 80, "checkpoint": "/home/leticia/ProjetoIA025/ProjetoIA025/results/gpu_benchmark/20261123_201635_768031_full/20261123_201635_819364_nnunet_2d/nnUNet_results/Dataset901_FloodBenchmark/nnUNetTrainer__nnUNetPlans__2d/fold_0/checkpoint_best.pth", "batch_size": 2, "iterations_per_epoch": 250}

@@ -1,0 +1,102 @@
+{
+  "model_name": "nnunet_2d",
+  "device": "cuda",
+  "config": {
+    "seed": 20261022,
+    "split_seed": 20261022,
+    "epochs": 80,
+    "input_channels": 10,
+    "loss_name": "nnUNetTrainer Dice + cross-entropy",
+    "batch_size": 2,
+    "iterations_per_epoch": 250,
+    "trainer": "nnUNetTrainer",
+    "configuration": "2d",
+    "fold": 0,
+    "threshold_bins": 1000,
+    "selection_metric": "iou"
+  },
+  "best_epoch": 80,
+  "best_threshold": 0.008,
+  "validation": {
+    "threshold": 0.008,
+    "metrics": {
+      "iou": 0.2927553482181133,
+      "f1": 0.4529168621115169,
+      "f2": 0.43518379333886487,
+      "precision": 0.48591751256005467,
+      "recall": 0.4241135716095685,
+      "accuracy": 0.9606762615116314,
+      "prevalence": 0.03838024961714869,
+      "frac_predicted": 0.03349865836001115,
+      "tp": 137244,
+      "fp": 145199,
+      "fn": 186358,
+      "tn": 7962671,
+      "ap_binned": 0.3609313778310112
+    }
+  },
+  "holdouts": {
+    "teste_tempo": {
+      "threshold": 0.008,
+      "metrics": {
+        "iou": 0.2585847212732191,
+        "f1": 0.41091349130167343,
+        "f2": 0.4150915617532448,
+        "precision": 0.4041338645531389,
+        "recall": 0.41792446600089367,
+        "accuracy": 0.9612631104034975,
+        "prevalence": 0.032327214038070685,
+        "frac_predicted": 0.03343034288674622,
+        "tp": 113912,
+        "fp": 167955,
+        "fn": 158654,
+        "tn": 7990951,
+        "ap_binned": 0.3025092934342116
+      }
+    },
+    "teste_ambos": {
+      "threshold": 0.008,
+      "metrics": {
+        "iou": 0.04578326355282433,
+        "f1": 0.08755784280265215,
+        "f2": 0.09672490814905417,
+        "precision": 0.07561402721027231,
+        "recall": 0.10398271071318095,
+        "accuracy": 0.9287263422955075,
+        "prevalence": 0.032887255300138064,
+        "frac_predicted": 0.045225814312403516,
+        "tp": 5052,
+        "fp": 61761,
+        "fn": 43533,
+        "tn": 1366974,
+        "ap_binned": 0.06872804062394781
+      }
+    },
+    "teste_espaco": {
+      "threshold": 0.008,
+      "metrics": {
+        "iou": 0.03423886488918155,
+        "f1": 0.06621074845613657,
+        "f2": 0.08418718349303796,
+        "precision": 0.04883222613799609,
+        "recall": 0.10279292785690218,
+        "accuracy": 0.9360603197539783,
+        "prevalence": 0.02205245059688454,
+        "frac_predicted": 0.04642090157568399,
+        "tp": 15907,
+        "fp": 309841,
+        "fn": 138841,
+        "tn": 6552681,
+        "ap_binned": 0.04821333123803788
+      }
+    }
+  },
+  "split_counts": {
+    "treino": 874,
+    "validacao": 184,
+    "teste_tempo": 184,
+    "teste_ambos": 32,
+    "teste_espaco": 152
+  },
+  "plans": "/home/leticia/ProjetoIA025/ProjetoIA025/results/gpu_benchmark/20261123_201635_768031_full/20261123_201635_819364_nnunet_2d/nnUNet_preprocessed/Dataset901_FloodBenchmark/nnUNetPlans.json"
+}

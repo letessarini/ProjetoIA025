@@ -123,11 +123,21 @@ def train_benchmark_fold(dataset_id, epochs, seed, device, smoke, summary_path):
     torch.manual_seed(seed)
     trainer = get_trainer_from_args(str(dataset_id), "2d", 0, device=torch.device(device))
     trainer.num_epochs = epochs
+
+    # Limit batch size for GPUs with restricted VRAM.
+    trainer.configuration_manager.configuration["batch_size"] = 2
+
     if smoke:
         os.environ["nnUNet_n_proc_DA"] = "0"
-        trainer.configuration_manager.configuration["batch_size"] = 2
         trainer.num_iterations_per_epoch = 2
         trainer.num_val_iterations_per_epoch = 1
+
+    print(
+        f"[nnU-Net] Batch size: "
+        f"{trainer.configuration_manager.configuration['batch_size']}",
+        flush=True,
+    )
+
     trainer.run_training()
     checkpoint = Path(trainer.output_folder) / "checkpoint_best.pth"
     # This checkpoint was written locally by the trainer in this subprocess.

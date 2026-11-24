@@ -1,0 +1,295 @@
+{
+    "dataset_name": "Dataset901_FloodBenchmark",
+    "plans_name": "nnUNetPlans",
+    "original_median_spacing_after_transp": [
+        20000.0,
+        20000.0,
+        20000.0
+    ],
+    "original_median_shape_after_transp": [
+        1,
+        256,
+        256
+    ],
+    "image_reader_writer": "SimpleITKIO",
+    "transpose_forward": [
+        0,
+        1,
+        2
+    ],
+    "transpose_backward": [
+        0,
+        1,
+        2
+    ],
+    "configurations": {
+        "2d": {
+            "data_identifier": "nnUNetPlans_2d",
+            "preprocessor_name": "DefaultPreprocessor",
+            "batch_size": 2,
+            "patch_size": [
+                256,
+                256
+            ],
+            "median_image_size_in_voxels": [
+                256.0,
+                256.0
+            ],
+            "spacing": [
+                20000.0,
+                20000.0
+            ],
+            "normalization_schemes": [
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "ZScoreNormalization",
+                "NoNormalization"
+            ],
+            "use_mask_for_norm": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+            ],
+            "resampling_fn_data": "resample_data_or_seg_to_shape",
+            "resampling_fn_seg": "resample_data_or_seg_to_shape",
+            "resampling_fn_data_kwargs": {
+                "is_seg": false,
+                "order": 3,
+                "order_z": 0,
+                "force_separate_z": null
+            },
+            "resampling_fn_seg_kwargs": {
+                "is_seg": true,
+                "order": 1,
+                "order_z": 0,
+                "force_separate_z": null
+            },
+            "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+            "resampling_fn_probabilities_kwargs": {
+                "is_seg": false,
+                "order": 1,
+                "order_z": 0,
+                "force_separate_z": null
+            },
+            "architecture": {
+                "network_class_name": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+                "arch_kwargs": {
+                    "n_stages": 7,
+                    "features_per_stage": [
+                        32,
+                        64,
+                        128,
+                        256,
+                        512,
+                        512,
+                        512
+                    ],
+                    "conv_op": "torch.nn.modules.conv.Conv2d",
+                    "kernel_sizes": [
+                        [
+                            3,
+                            3
+                        ],
+                        [
+                            3,
+                            3
+                        ],
+                        [
+                            3,
+                            3
+                        ],
+                        [
+                            3,
+                            3
+                        ],
+                        [
+                            3,
+                            3
+                        ],
+                        [
+                            3,
+                            3
+                        ],
+                        [
+                            3,
+                            3
+                        ]
+                    ],
+                    "strides": [
+                        [
+                            1,
+                            1
+                        ],
+                        [
+                            2,
+                            2
+                        ],
+                        [
+                            2,
+                            2
+                        ],
+                        [
+                            2,
+                            2
+                        ],
+                        [
+                            2,
+                            2
+                        ],
+                        [
+                            2,
+                            2
+                        ],
+                        [
+                            2,
+                            2
+                        ]
+                    ],
+                    "n_conv_per_stage": [
+                        2,
+                        2,
+                        2,
+                        2,
+                        2,
+                        2,
+                        2
+                    ],
+                    "n_conv_per_stage_decoder": [
+                        2,
+                        2,
+                        2,
+                        2,
+                        2,
+                        2
+                    ],
+                    "conv_bias": true,
+                    "norm_op": "torch.nn.modules.instancenorm.InstanceNorm2d",
+                    "norm_op_kwargs": {
+                        "eps": 1e-05,
+                        "affine": true
+                    },
+                    "dropout_op": null,
+                    "dropout_op_kwargs": null,
+                    "nonlin": "torch.nn.LeakyReLU",
+                    "nonlin_kwargs": {
+                        "inplace": true
+                    }
+                },
+                "_kw_requires_import": [
+                    "conv_op",
+                    "norm_op",
+                    "dropout_op",
+                    "nonlin"
+                ]
+            },
+            "batch_dice": true
+        }
+    },
+    "experiment_planner_used": "ExperimentPlanner",
+    "label_manager": "LabelManager",
+    "foreground_intensity_properties_per_channel": {
+        "0": {
+            "max": 0.342529296875,
+            "mean": 0.1712656021118164,
+            "median": 0.165313720703125,
+            "min": 0.018951416015625,
+            "percentile_00_5": 0.018951416015625,
+            "percentile_99_5": 0.342041015625,
+            "std": 0.12205657362937927
+        },
+        "1": {
+            "max": 0.244384765625,
+            "mean": 0.20391370356082916,
+            "median": 0.242431640625,
+            "min": 0.0906982421875,
+            "percentile_00_5": 0.0906982421875,
+            "percentile_99_5": 0.244384765625,
+            "std": 0.06542844325304031
+        },
+        "2": {
+            "max": 0.83349609375,
+            "mean": 0.20178742706775665,
+            "median": 0.0,
+            "min": 0.0,
+            "percentile_00_5": 0.0,
+            "percentile_99_5": 0.66650390625,
+            "std": 0.2552888095378876
+        },
+        "3": {
+            "max": 1.0,
+            "mean": 0.20775683224201202,
+            "median": 0.0,
+            "min": 0.0,
+            "percentile_00_5": 0.0,
+            "percentile_99_5": 1.0,
+            "std": 0.2864070534706116
+        },
+        "4": {
+            "max": 1.0,
+            "mean": 0.18544527888298035,
+            "median": 0.08062744140625,
+            "min": 0.0,
+            "percentile_00_5": 1.7583370208740234e-05,
+            "percentile_99_5": 1.0,
+            "std": 0.23166027665138245
+        },
+        "5": {
+            "max": 1.0,
+            "mean": 0.5092023015022278,
+            "median": 0.5107421875,
+            "min": 0.00656890869140625,
+            "percentile_00_5": 0.076416015625,
+            "percentile_99_5": 0.92919921875,
+            "std": 0.10075601935386658
+        },
+        "6": {
+            "max": 1.0,
+            "mean": 0.12128214538097382,
+            "median": 0.0274505615234375,
+            "min": 0.0,
+            "percentile_00_5": 0.0,
+            "percentile_99_5": 1.0,
+            "std": 0.21867631375789642
+        },
+        "7": {
+            "max": 1.0,
+            "mean": 0.21299485862255096,
+            "median": 0.19287109375,
+            "min": 0.0,
+            "percentile_00_5": 0.0,
+            "percentile_99_5": 0.89892578125,
+            "std": 0.13644255697727203
+        },
+        "8": {
+            "max": 1.0,
+            "mean": 0.23146604001522064,
+            "median": 0.09130859375,
+            "min": 0.0018148422241210938,
+            "percentile_00_5": 0.005718231201171875,
+            "percentile_99_5": 1.0,
+            "std": 0.2942880690097809
+        },
+        "9": {
+            "max": 1.0,
+            "mean": 0.49671700596809387,
+            "median": 0.0,
+            "min": 0.0,
+            "percentile_00_5": 0.0,
+            "percentile_99_5": 1.0,
+            "std": 0.4999890625476837
+        }
+    }
+}
