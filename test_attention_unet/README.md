@@ -35,8 +35,6 @@ De modo geral, os experimentos com a **Attention U-Net** apontam três padrões 
 | **`teste_espaco` e `teste_ambos`** | Regiões geográficas retidas (nunca vistas no treino) | Queda acentuada de IoU em relação ao teste temporal, evidenciando dificuldade de generalização espacial direta |
 | **Ablações (`A`, `B`, `C`, `D`)** | Contribuição de chuva, relevo, cota e urbano | Variáveis de relevo/topografia sustentam a localização da inundação; chuva isolada (`B_so_chuva`) não basta para delimitar a mancha |
 
-> **Dica:** Se quiser incluir os números exatos da sua rodada atual no README, basta copiar os valores de `iou`, `f1`, `precisao` e `recall` diretamente do arquivo `resultados_2.csv` (ou `resultados.csv`) para uma tabela dedicada aqui.
-
 ---
 
 ## 3. O Que Deu Certo
